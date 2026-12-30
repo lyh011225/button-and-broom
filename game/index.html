@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Button &amp; Broom — Curling</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b1c2c; color: #eaf4fb; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 12px; }
+  h1 { font-size: 26px; letter-spacing: 1px; margin: 4px 0 2px; }
+  h1 span { color: #ffd166; }
+  .sub { color: #9fc3d8; font-size: 13px; margin-bottom: 8px; }
+  #wrap { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+  canvas { background: #bfe3f2; border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.5); cursor: crosshair; touch-action: none; }
+  #side { width: 260px; background: #12293d; border: 1px solid #23465f; border-radius: 10px; padding: 14px; }
+  #side h2 { font-size: 15px; margin-bottom: 8px; color: #ffd166; }
+  .score { display: flex; justify-content: space-between; background: #0b1c2c; border-radius: 8px; padding: 10px; margin-bottom: 10px; font-size: 15px; }
+  .score .team { text-align: center; flex: 1; }
+  .score .num { font-size: 28px; font-weight: 700; }
+  .red { color: #ff6b6b; } .yel { color: #ffd166; }
+  .row { display: flex; justify-content: space-between; padding: 5px 2px; border-bottom: 1px solid #1d3a4f; font-size: 14px; }
+  .row b { color: #fff; text-align: right; }
+  #msg { min-height: 42px; background: #0b1c2c; border-left: 3px solid #ffd166; border-radius: 6px; padding: 8px 10px; margin: 10px 0; font-size: 14px; line-height: 1.4; }
+  #powerWrap { margin: 8px 0; }
+  #powerBar { height: 14px; background: #0b1c2c; border-radius: 7px; overflow: hidden; }
+  #powerFill { height: 100%; width: 0%; background: linear-gradient(90deg, #4ecdc4, #ffd166, #ff6b6b); }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button { background: #1f6f8b; color: #fff; border: none; border-radius: 8px; padding: 9px 12px; font-size: 14px; cursor: pointer; }
+  button:hover { background: #2a8ab0; }
+  button.alt { background: #33475b; }
+  button:disabled { opacity: .45; cursor: default; }
+  #help { font-size: 13px; line-height: 1.6; color: #b8d4e2; margin-top: 12px; }
+  #help b { color: #ffd166; }
+  kbd { background: #0b1c2c; border: 1px solid #3a5a70; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>🥌 Button <span>&amp;</span> Broom</h1>
+<div class="sub">An original curling game — aim, slide, sweep, and steal the button.</div>
+<div id="wrap">
+  <canvas id="game" width="620" height="760"></canvas>
+  <div id="side">
+    <h2>Scoreboard</h2>
+    <div class="score">
+      <div class="team"><div class="yel">● YOU</div><div class="num yel" id="scoreY">0</div><div>Yellow</div></div>
+      <div class="team"><div>END</div><div class="num" id="endNum">1</div><div id="hammerTxt">🔨 You have hammer</div></div>
+      <div class="team"><div class="red">● RIVALS</div><div class="num red" id="scoreR">0</div><div>Red</div></div>
+    </div>
+    <div class="row"><span>Throwing</span><b id="turnTxt">You — stone 1 of 4</b></div>
+    <div class="row"><span>Stones left</span><b id="leftTxt">You 4 · Rivals 4</b></div>
+    <div class="row"><span>Handle (curl)</span><b id="turnDir">↻ In-turn</b></div>
+    <div class="row"><span>Sweep</span><b id="sweepTxt">—</b></div>
+    <div id="msg">Drag on the sheet to aim, pull back for power, release to throw. Hold <b>SPACE</b> (or hold mouse) while the stone slides to sweep!</div>
+    <div id="powerWrap"><div style="font-size:13px;margin-bottom:4px">Power</div><div id="powerBar"><div id="powerFill"></div></div></div>
+    <div class="btns">
+      <button id="btnTurn">↻ Switch handle</button>
+      <button id="btnMode" class="alt">Mode: vs AI</button>
+      <button id="btnRestart" class="alt">↺ Restart match</button>
+    </div>
+    <div id="help">
+      <b>How to play</b><br>
+      • <b>Mouse / touch:</b> drag from the hack to aim, pull down to add power, release to throw.<br>
+      • <b>Keyboard:</b> <kbd>←</kbd><kbd>→</kbd> aim, <kbd>↑</kbd><kbd>↓</kbd> power, <kbd>Space</kbd> throw, hold <kbd>Space</kbd> to sweep.<br>
+      • <b>Sweeping</b> makes the stone go farther and curl less — sweep late to hold the line, sweep early to carry it deep.<br>
+      • Stones closest to the button score. 6 ends, most points wins. The team that loses an end gets the hammer (last stone) next end.
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
